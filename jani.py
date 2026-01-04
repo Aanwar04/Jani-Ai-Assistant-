@@ -31,7 +31,7 @@ class Config:
     
     def load_config(self):
         default_config = {
-            "openai_api_key": "YOUR_API_KEY_HERE",
+            "openai_api_key": "YOUR_OPENAI_API_KEY_HERE",
             "wake_word": "hey jani",
             "voice_rate": 160,
             "voice_volume": 0.9,
@@ -173,8 +173,24 @@ class SpeechRecognizer:
 # ============ AI BRAIN ============
 class AIBrain:
     def __init__(self, config):
-        self.client = OpenAI(api_key=config.openai_api_key)
         self.config = config
+        self.api_key = self.load_api_key()
+        self.client = OpenAI(api_key=self.api_key)
+    
+    def load_api_key(self):
+        """Load API key from secrets file or config"""
+        # Try to load from secrets.env first
+        try:
+            if os.path.exists("secrets.env"):
+                with open("secrets.env", "r") as f:
+                    for line in f:
+                        if line.startswith("OPENAI_API_KEY="):
+                            return line.split("=", 1)[1].strip()
+        except Exception as e:
+            logging.warning(f"Could not load secrets file: {e}")
+        
+        # Fall back to config file
+        return self.config.openai_api_key
     
     def interpret_command(self, command):
         system_prompt = f"""You are JANI, an advanced AI assistant. Convert voice commands to structured actions.
