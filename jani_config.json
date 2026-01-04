@@ -1,0 +1,70 @@
+{
+    "openai_api_key": "YOUR_OPENAI_API_KEY_HERE",
+    "wake_word": "hey jani",
+    "voice_rate": 160,
+    "voice_volume": 0.9,
+    "voice_gender": "male",
+    "contacts": {
+        "sumit": {
+            "whatsapp": "Sumit Kumar",
+            "phone": "+911234567890",
+            "email": "sumit@example.com"
+        }
+    },
+    "apps": {
+        "chrome": "Google Chrome",
+        "vscode": "Visual Studio Code",
+        "notepad": "Notepad",
+        "excel": "Microsoft Excel"
+    },
+    "folders": {
+        "downloads": "C:\\Users\\anwar\\Downloads",
+        "documents": "C:\\Users\\anwar\\Documents",
+        "desktop": "C:\\Users\\anwar\\Desktop"
+    },
+    "file_categories": {
+        "documents": [
+            ".pdf",
+            ".docx",
+            ".doc",
+            ".txt",
+            ".xlsx",
+            ".pptx"
+        ],
+        "images": [
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".gif",
+            ".bmp",
+            ".svg"
+        ],
+        "videos": [
+            ".mp4",
+            ".avi",
+            ".mkv",
+            ".mov"
+        ],
+        "audio": [
+            ".mp3",
+            ".wav",
+            ".flac"
+        ],
+        "code": [
+            ".py",
+            ".js",
+            ".html",
+            ".css",
+            ".java",
+            ".cpp"
+        ],
+        "archives": [
+            ".zip",
+            ".rar",
+            ".7z",
+            ".tar"
+        ]
+    },
+    "screenshot_folder": "C:\\Users\\anwar\\Pictures\\Screenshots",
+    "auto_organize": true
+}
